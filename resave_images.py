@@ -602,21 +602,3 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-from glob import glob
-from PIL import Image
-import os
-
-if __name__ == "__main__":
-    image_paths = glob("images/**/*.png")
-    os.makedirs("resaved_images", exist_ok=True)
-
-    for img_path in image_paths:
-        with Image.open(img_path) as img:
-            # Get metadata
-            
-
-            # Resave
-            base_name = os.path.basename(img_path)
-            new_path = os.path.join("resaved_images", base_name)
-            img.save(new_path)
-            print(f"Resaved {img_path} to {new_path}")
